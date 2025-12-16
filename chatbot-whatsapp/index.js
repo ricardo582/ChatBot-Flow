@@ -136,8 +136,31 @@ async function processarComIA(mensagem, contatoNome) {
         }
 
     } catch (error) {
-        console.error("❌ Erro IA Detalhado:", error.response ? error.response.data : error.message);
-        return "Desculpe, a inteligência artificial encontrou um erro. Tente novamente mais tarde.";
+        // Melhoria no Log de Erros
+        console.error("\n❌ ERRO CRÍTICO NA IA:");
+        console.error("📅 Data:", new Date().toISOString());
+        console.error("🐛 Mensagem:", error.message);
+
+        if (error.response) {
+            console.error("📥 Response Data:", JSON.stringify(error.response.data || error.response, null, 2));
+        }
+
+        // Tenta logar propriedades escondidas do erro (para Gemini/Axios)
+        try {
+            console.error("🔍 Detalhes JSON:", JSON.stringify(error, Object.getOwnPropertyNames(error), 2));
+        } catch (e) { /* ignore circular structure */ }
+
+        // Diagnóstico para o usuário
+        if (error.message?.includes("SAFETY") || error.message?.includes("blocked")) {
+            return "🚫 A IA bloqueou esta resposta por motivos de segurança (Filtro de Conteúdo).";
+        }
+
+        if (error.message?.includes("429")) {
+            return "⏳ Estou recebendo muitas mensagens. Tente novamente em alguns segundos.";
+        }
+
+        // Retorna erro técnico simplificado para ajudar no debug
+        return `⚠️ Erro na IA: ${error.message?.substring(0, 100) || "Erro desconhecido"}. Verifique o terminal para mais detalhes.`;
     }
 }
 
