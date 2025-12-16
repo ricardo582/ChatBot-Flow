@@ -1,0 +1,14 @@
+[
+  {
+    "input": ["qual o shape", "tem shape?", "shapes?"],
+    "output": ["Temos shapes maple (R$199) e fibra (R$299). Qual tamanho você prefere? 7.75, 8.0 ou 8.25?"]
+  },
+  {
+    "input": ["promoção", "tem promoção?", "desconto?"],
+    "output": ["Hoje 10% de desconto nos trucks na compra do shape! Quer ver os modelos?"]
+  },
+  {
+    "input": ["rastrear pedido", "status do pedido", "pedido"],
+    "output": ["Claro! Me envie o número do pedido completo e eu verifico pra você."]
+  }
+]

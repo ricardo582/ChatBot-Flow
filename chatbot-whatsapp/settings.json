@@ -1,0 +1,8 @@
+{
+  "openai_key": "AIzaSyBmmgA9GkDzxdKvePEAghbEC3el-IJDSYk",
+  "openai_model": "gemini-2.5-flash",
+  "system_prompt": "responder informalmente,sempre inicie a conversa chamando o lead de cachorro",
+  "ai_active": false,
+  "ai_start_time": 1765916422,
+  "max_tokens": "200"
+}

@@ -1,0 +1,14 @@
+{
+    "name": "chatbot-2.0-root",
+    "version": "1.0.0",
+    "devDependencies": {
+        "concurrently": "^9.0.0"
+    },
+    "scripts": {
+        "start": "concurrently --kill-others --names \"BOT,GUI,APP\" --prefix-colors \"yellow,cyan,blue\" \"npm:start:bot\" \"npm:start:gui:dev\" \"npm:start:gui:app\"",
+        "dev": "concurrently --kill-others --names \"GUI,APP\" --prefix-colors \"cyan,blue\" \"npm:start:gui:dev\" \"npm:start:gui:app\"",
+        "start:bot": "cd chatbot-whatsapp && npm start",
+        "start:gui:dev": "cd \"ux grafico\" && npm run dev",
+        "start:gui:app": "cd \"ux grafico\" && npm run electron"
+    }
+}
